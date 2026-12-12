@@ -92,7 +92,7 @@
     "@rslib/core": "1.1.2",
     "@rspress/core": "2.2.0",
     "@rstest/core": "0.12.6",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/proper-lockfile": "4.1.4",
     "@types/update-notifier": "6.0.9",
     "commitlint": "21.3.0",
