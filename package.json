@@ -1,6 +1,6 @@
 {
   "name": "@b12k/porto",
-  "version": "0.28.0",
+  "version": "0.29.0",
   "description": "Port range allocator for git worktrees",
   "keywords": [
     "cli",
