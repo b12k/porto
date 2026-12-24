@@ -57,7 +57,7 @@ const VARS_SCHEMA = z.array(z.union([VAR_NAME_SCHEMA, VAR_FACTORY_SCHEMA])).refi
     const names = entries.filter((entry) => typeof entry === 'string');
     return new Set(names).size === names.length;
   },
-  { message: 'Variable names must be unique.' },
+  { error: 'Variable names must be unique.' },
 );
 
 function assertVarsFit(varsCount: number, size: number) {

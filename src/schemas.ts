@@ -48,13 +48,13 @@ const RECORD_SCHEMA = z
     lastUsedAt: z.iso.datetime(),
     ports: z
       .array(z.int())
-      .refine((ports) => new Set(ports).size === ports.length, { message: 'Assigned ports must be unique.' }),
+      .refine((ports) => new Set(ports).size === ports.length, { error: 'Assigned ports must be unique.' }),
     vars: VAR_VALUES_SCHEMA,
     worktreeId: z.string().min(1),
     worktreePath: z.string().refine((worktreePath) => path.isAbsolute(worktreePath)),
   })
   .refine((record) => record.ports.every((port) => port >= record.firstPort && port <= record.lastPort), {
-    message: 'Assigned ports must belong to the slot.',
+    error: 'Assigned ports must belong to the slot.',
     path: ['ports'],
   });
 
@@ -63,7 +63,7 @@ type ReservationRecord = z.output<typeof RECORD_SCHEMA>;
 const SLOTS_SCHEMA = z
   .record(z.coerce.number().int().nonnegative(), RECORD_SCHEMA)
   .refine((slots) => Object.keys(slots).every((key) => key === String(Number(key))), {
-    message: 'Slot keys must be canonical non-negative integer strings.',
+    error: 'Slot keys must be canonical non-negative integer strings.',
   });
 
 const REGISTRY_SCHEMA = z
@@ -74,14 +74,14 @@ const REGISTRY_SCHEMA = z
       const usedSlots = keys.length === 0 ? 1 : Math.max(...keys) + 1;
       return startPort + usedSlots * portsPerSlot - 1 <= 65_535;
     },
-    { message: 'Port slots must fit in the TCP port range.' },
+    { error: 'Port slots must fit in the TCP port range.' },
   )
   .refine(
     ({ slots }) => {
       const records = Object.values(slots);
       return new Set(records.map((record) => record.worktreeId)).size === records.length;
     },
-    { message: 'Each worktree can have only one slot.' },
+    { error: 'Each worktree can have only one slot.' },
   )
   .refine(
     ({ portsPerSlot, slots, startPort }) =>
@@ -92,7 +92,7 @@ const REGISTRY_SCHEMA = z
           record.lastPort === record.firstPort + portsPerSlot - 1
         );
       }),
-    { message: 'Slot bounds must match its slot index and the repository range.' },
+    { error: 'Slot bounds must match its slot index and the repository range.' },
   );
 
 type Registry = z.output<typeof REGISTRY_SCHEMA>;
